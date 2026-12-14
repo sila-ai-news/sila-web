@@ -2,7 +2,7 @@
 // Everything here is resolved against the service worker's own folder, so the same file works at the root and
 // under a subpath like /sila-web/ without a second copy.
 const BASE = new URL('./', self.location).pathname;
-const CACHE = 'sila-v14';
+const CACHE = 'sila-v15';
 const SHELL = [BASE, BASE + 'manifest.webmanifest', BASE + 'icons/icon-192.png', BASE + 'icons/icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
